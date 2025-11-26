@@ -33,7 +33,7 @@ package SwitchMachine
     // 外部接口
     Modelica.Mechanics.Rotational.Interfaces.Flange_b flange_b;
   equation
-  // 电气连接
+// 电气连接
     connect(Vsrc.p, sw.p);
     connect(Vsrc.n, g.p);
     connect(sw.n, iSensor.p);
@@ -41,20 +41,20 @@ package SwitchMachine
     connect(R.n, L.p);
     connect(L.n, backEMF.p);
     connect(backEMF.n, g.p);
-  // 控制开关
-  //connect(ctrl.y, sw.control);
+// 控制开关
+//connect(ctrl.y, sw.control);
     sw.control = ctrl.y and not lockSignal;
-  // 电机轴
+// 电机轴
     connect(torqueSrc.flange, rotor.flange_a);
     connect(rotor.flange_b, flange_b);
-  // 加入摩擦（电机轴与固定参考之间）
+// 加入摩擦（电机轴与固定参考之间）
     connect(rotor.flange_b, friction.flange_a);
     connect(friction.support, fixedSupport.flange);
-  // 反电动势计算
+// 反电动势计算
     connect(rotor.flange_b, wSensor.flange);
     connect(wSensor.w, emfGain.u);
     connect(emfGain.y, backEMF.v);
-  // 电磁转矩
+// 电磁转矩
     connect(iSensor.i, torqueGain.u);
     connect(torqueGain.y, torqueSrc.tau);
   end DCMotor_friction;
@@ -101,8 +101,8 @@ package SwitchMachine
     Modelica.Mechanics.Rotational.Interfaces.Flange_a flange_a "输入轴";
     Modelica.Mechanics.Rotational.Interfaces.Flange_b flange_b "输出轴";
   equation
-  // 拓扑说明（含间隙、摩擦）：
-  // 输入 → gear1 → inertia1 → backlash1 → mesh1 → gear2 → inertia2 → backlash2 → mesh2 → inertia_out → 输出
+// 拓扑说明（含间隙、摩擦）：
+// 输入 → gear1 → inertia1 → backlash1 → mesh1 → gear2 → inertia2 → backlash2 → mesh2 → inertia_out → 输出
     connect(flange_a, gear1.flange_a);
     connect(gear1.flange_b, inertia1.flange_a);
     connect(inertia1.flange_b, backlash1.flange_a);
@@ -113,10 +113,10 @@ package SwitchMachine
     connect(backlash2.flange_b, mesh2.flange_a);
     connect(mesh2.flange_b, inertia_out.flange_a);
     connect(inertia_out.flange_b, flange_b);
-  //转速显示
+//转速显示
     connect(gear1.flange_b,wSensor1.flange);
     connect(gear2.flange_b,wSensor2.flange);
-  // 输出端阻尼与固定参考
+// 输出端阻尼与固定参考
     connect(flange_b, friction.flange_a);
     connect(friction.support, fixedSupport.flange);
   
@@ -193,11 +193,13 @@ package SwitchMachine
     //parameter Real d_loss = 0.2 "等效损耗阻尼 [N*m*s/rad]";
     //Modelica.Mechanics.Rotational.Components.Damper lossD(d = d_loss);
     //Modelica.Mechanics.Rotational.Components.Fixed fix;
-    DCMotor_friction motor;
+    //DCMotor_friction motor;
     Gearbox_Backlash gear;
     BallScrew ballScrew;
     ActuatorRod actuatorRod;
     SwitchRail switchRail;
+  test motor annotation(
+      Placement(transformation(origin = {26, 4}, extent = {{-10, -10}, {10, 10}})));
   equation
     connect(motor.flange_b, gear.flange_a);
     connect(gear.flange_b, ballScrew.flange_a);
@@ -205,7 +207,7 @@ package SwitchMachine
 //connect(lossD.flange_b, fix.flange);
     connect(ballScrew.flange_b, actuatorRod.flange_a);
     connect(actuatorRod.flange_b, switchRail.flange_a);
-    motor.lockSignal = switchRail.lockSignal;
+  //  motor.lockSignal = switchRail.lockSignal;
   end Test;
 
   model Backlash "简单非线性齿轮间隙模型"
